@@ -123,8 +123,7 @@
       </div>
       <div class="row g-3 justify-content-center mb-4">
         <div [ngClass]="calculo.contarServicios(servicios).clase" *ngFor="let serv of contratados">
-          <div class="service-card-new" [class.service-card-clickable]="serv.nombre === 'Internet'"
-            (click)="serv.nombre === 'Internet' ? abrirModal('internet') : null">
+          <div class="service-card-new">
             <div class="service-card-top">
               <div class="svc-icon" [ngClass]="serv.iconColor">
                 <i class="fa-solid" [ngClass]="serv.icon"></i>
@@ -212,54 +211,6 @@
 
       </section>
 
-
-      <!--modal Pagos-->
-      <div class="modal-backdrop-custom" *ngIf="showPagoModal" (click)="cerrarPagoModal()">
-        <div class="payment-modal" (click)="$event.stopPropagation()">
-
-
-          <button class="close-btn" (click)="cerrarPagoModal()">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-
-          <div class="modal-icon">
-            <i class="fa-solid fa-credit-card"></i>
-          </div>
-
-          <h3>Pago de servicio</h3>
-
-          <p class="modal-description">
-            Serás redirigido a una pasarela de pago segura para completar tu
-            transacción.
-          </p>
-
-          <div class="pay-info">
-            <div class="info-item">
-              <i class="fa-solid fa-shield-halved"></i>
-              <span>Pago 100% seguro y cifrado.</span>
-            </div>
-            <div class="info-item">
-              <i class="fa-solid fa-receipt"></i>
-              <span>Incluye comisión por procesamiento.</span>
-            </div>
-            <div class="info-item">
-              <i class="fa-solid fa-circle-check"></i>
-              <span>Recibirás una confirmación automática.</span>
-            </div>
-          </div>
-
-          <div class="modal-buttons">
-            <button class="btn btn-light" (click)="this.showPagoModal = false;">Cancelar</button>
-            <button class="btn btn-primary-custom" (click)="generarPago()" [disabled]="loadingPago || loading">
-              <ng-container *ngIf="!loadingPago">
-                <i class="fa-solid fa-credit-card me-2"></i>Continuar</ng-container>
-              <ng-container *ngIf="loadingPago"><i class="fa-solid fa-spinner fa-spin me-2"></i>
-                Procesando...</ng-container>
-            </button>
-
-          </div>
-        </div>
-      </div>
     </div>
   </main>
 </div>
@@ -268,22 +219,3 @@
   <iframe *ngIf="urlNueva" [src]="urlNueva" type="application/pdf">
   </iframe>
 </div>
-
-<!-- MODAL: INTERNET -->
-<app-modal-base *ngIf="modalActivo === 'internet'" titulo="Planes de Internet" subtitulo="Elige el plan ideal para ti"
-  icono="fa-wifi" clase="internet" (cerrar)="cerrarModal()">
-
-  <div class="plan-grid-internet">
-    <div class="plan-card-internet" *ngFor="let plan of planesInternetDisponibles"
-      [class.plan-card-popular]="plan.popular">
-
-      <div class="plan-card-top">
-        <h3 class="plan-nombre">{{ plan.nombre }}</h3>
-        <p class="plan-simetrico">{{ plan.velocidad }} Simétricos</p>
-        <div class="plan-precio">MXN ${{ plan.precio }}<span>/ al mes</span></div>
-      </div>
-      <button type="button" class="plan-btn-internet" (click)="solicitarMejoraPlan(plan)">Mejorar Plan</button>
-    </div>
-  </div>
-
-</app-modal-base>
