@@ -46,7 +46,7 @@ export const routes: Routes = [
   { path: 'mi-perfil', component: Perfil, canActivate:[requireAuthGuard] },
   { path: 'faq', component: FAQ, canActivate: [requireAuthGuard] },
   { path: 'formulario-pagos/:numero_cliente', component: FormPagos, canActivate: [requireAuthGuard] },
-  { path: 'adicionales', component: Adicionales, canActivate: [requireAuthGuard]},
+  //{ path: 'adicionales', component: Adicionales, canActivate: [requireAuthGuard]},
   { path: 'speedtest', component: SpeedTest, canActivate: [requireAuthGuard]},
 
 
