@@ -276,7 +276,7 @@ export class FormPagos {
         console.log(key, value);
       });
       
-      //await firstValueFrom(this.clientS.pagosBanco(this.crearFormData()));
+      await firstValueFrom(this.clientS.pagosBanco(this.crearFormData()));
       toast.success('Datos enviados');
       this.limpiarFormulario();
     } catch (error) {
