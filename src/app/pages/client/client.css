@@ -457,38 +457,14 @@
 }
 
 
-/* Botón adelnatar pago ahora */
-.btn-adelantar-pay {
-  background: #2ba74f;
+.ver-formas {
+   background: #2ba74f;
   color: #fff;
   border: none;
   border-radius: 30px;
   padding: 12px 28px;
   font-size: 1rem;
   font-weight: 700;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-  box-shadow: 0 4px 14px rgba(77, 235, 129, 0.35);
-  white-space: nowrap;
-}
-
-.btn-adelantar-pay:hover {
-  background: #2e7d32;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(77, 235, 129, 0.45);
-}
-
-.btn-adelantar-pay:active {
-  transform: translateY(0);
-}
-
-.ver-formas {
-  font-size: 0.85rem;
-  color: #0b4e94;
-  font-weight: 600;
   text-decoration: none;
   display: flex;
   align-items: center;

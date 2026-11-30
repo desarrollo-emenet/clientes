@@ -41,10 +41,10 @@
         </div>
 
         <div class="banner-section banner-pay">
-          <button [ngClass]="sinAdeudo() ? 'btn-adelantar-pay' : 'btn-pay'" (click)="this.showPagoModal = true"
+          <!--<button [ngClass]="sinAdeudo() ? 'btn-adelantar-pay' : 'btn-pay'" (click)="this.showPagoModal = true"
             [disabled]="loadingPago || loading">
             <i class="fa-solid fa-credit-card me-2"></i>{{ sinAdeudo() ? 'Adelantar pago' : 'Pagar ahora'}}
-          </button>
+          </button>-->
           <a [routerLink]="['/formas-de-pago', infoCliente.cliente]" class="ver-formas">
             Ver formas de pago <i class="fa-solid fa-chevron-right ms-1"></i>
           </a>
