@@ -271,10 +271,10 @@ export class FormPagos {
     try {
       //console.log('data', this.crearFormData());
       const formData = this.crearFormData();
-      console.log('Datos enviados:');
+      /*console.log('Datos enviados:');
       formData.forEach((value, key) => {
         console.log(key, value);
-      });
+      });*/
       
       await firstValueFrom(this.clientS.pagosBanco(this.crearFormData()));
       toast.success('Datos enviados');
