@@ -270,7 +270,7 @@ export class FormPagos {
 
     try {
       //console.log('data', this.crearFormData());
-      const formData = this.crearFormData();
+      //const formData = this.crearFormData();
       /*console.log('Datos enviados:');
       formData.forEach((value, key) => {
         console.log(key, value);
