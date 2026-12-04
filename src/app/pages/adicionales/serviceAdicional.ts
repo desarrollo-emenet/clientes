@@ -71,7 +71,7 @@ export const PRODUCTOS: Record<string, Producto> = {
   switch: {
     id: 'switch',
     nombre: 'Switch TP-Link 5 puertos',
-    precio: '$250.00 MXN',
+    precio: '$430.00 MXN',
     disponibilidad: 'Bajo disponibilidad',
     imagenActual: 0,
 
@@ -232,8 +232,8 @@ export const PRODUCTOS: Record<string, Producto> = {
 
   'cables-rj45': {
     id: 'cables-rj45',
-    nombre: 'Cables RJ45',
-    precio: '$5.00 MXN',
+    nombre: 'Cable UTP Cat 5e',
+    precio: '$12.00 MXN',
     disponibilidad: 'Bajo disponibilidad',
     imagenActual: 0,
 
