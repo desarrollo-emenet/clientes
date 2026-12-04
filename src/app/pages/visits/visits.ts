@@ -1,5 +1,5 @@
 import { NgClass, NgIf, NgForOf, DatePipe } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, HostListener, OnDestroy } from '@angular/core';
 import { UserService } from '../../services/user/user-service';
 import { ClientService } from '../../services/user/clientService';
 import { firstValueFrom } from 'rxjs';
@@ -17,11 +17,13 @@ import { CalculoService } from '../../services/utility/calculo.service';
   templateUrl: './visits.html',
   styleUrl: './visits.css'
 })
-export class Visits {
+export class Visits implements OnDestroy {
 
   loading = false;
   visitas: Visitas[] = [];
   visitaSeleccionada: Visitas | null = null;
+
+  modalAbierto = false;
 
   filtroEstado = -1;
 
@@ -32,12 +34,12 @@ export class Visits {
   constructor(
     private user: UserService,
     private clientS: ClientService, private calculo: CalculoService,
-   protected http: HttpService, private ObservableService: ObservableService) { }
+    protected http: HttpService, private ObservableService: ObservableService) { }
 
   async ngOnInit(): Promise<void> {
     const numeroCliente = this.user.obtenerServicioActivo();
     this.ObservableService.cliente$.subscribe((info: any) => {
-      if(!info.cliente) this.loadClientData(numeroCliente ?? '');
+      if (!info.cliente) this.loadClientData(numeroCliente ?? '');
     })
     await this.obtenerVisitas(numeroCliente ?? '');
 
@@ -58,7 +60,7 @@ export class Visits {
   protected async obtenerVisitas(numeroCliente: string): Promise<void> {
     try {
       const { visitas } = await firstValueFrom(this.clientS.visitas(numeroCliente));
-      this. visitas = visitas ?? [];
+      this.visitas = visitas ?? [];
       this.actualizarPaginacion();
     } catch (error) {
       this.http.errorHttp(error as HttpErrorResponse, 'Error al obtener visitas')
@@ -74,16 +76,46 @@ export class Visits {
   }
 
   getTecnicoAsignado(visita: any): string {
-  const tecnicos: Record<number, string | undefined> = {
-    0: visita.usarioAgendado,
-    2: visita.usarioProceso,
-    3: visita.usarioAtencion
-  };
-  return tecnicos[visita.estado] || 'Sin asignar';
-}
+    const tecnicos: Record<number, string | undefined> = {
+      0: visita.usarioAgendado,
+      2: visita.usarioProceso,
+      3: visita.usarioAtencion
+    };
+    return tecnicos[visita.estado] || 'Sin asignar';
+  }
 
   abrirDetalle(visita: Visitas): void {
     this.visitaSeleccionada = visita;
+    this.modalAbierto = true;
+    document.body.classList.add('modal-visitas-abierto');
+  }
+
+  cerrarDetalle(): void {
+    this.modalAbierto = false;
+    this.visitaSeleccionada = null;
+      document.body.classList.remove('modal-visitas-abierto');
+
+  }
+
+  @HostListener('window:app-back', ['$event'])
+  onAppBack(evento: Event): void {
+    if (!this.modalAbierto) return;
+    evento.preventDefault();
+    evento.stopPropagation();
+    this.cerrarDetalle();
+  }
+
+  @HostListener('window:keydown.escape')
+  onEscape(): void {
+    if (this.modalAbierto) {
+      this.cerrarDetalle();
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.modalAbierto = false;
+      document.body.classList.remove('modal-visitas-abierto');
+
   }
 
   trackByVisitas(index: number, visita: Visitas): number {
