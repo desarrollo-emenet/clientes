@@ -17,6 +17,7 @@ import { NgxSonnerToaster } from 'ngx-sonner';
 
 import { App as CapacitorApp, } from '@capacitor/app';
 import { PluginListenerHandle } from '@capacitor/core';
+import { AppUpdateService } from './services/capacitor/app-update.service';
 import {
   ActionPerformed,
   PushNotificationSchema,
@@ -79,7 +80,7 @@ export class App implements OnDestroy {
     '/faq',
     '/formulario-pagos',
     '/adicionales',
-    '/speedtest',   
+    '/speedtest',
   ];
 
   constructor(
@@ -90,6 +91,7 @@ export class App implements OnDestroy {
     private bannerService: NotificationService,
     private clientS: ClientService,
     protected http: HttpService,
+    private appUpdateService: AppUpdateService
   ) {
 
     this.bannerVisible$ = this.bannerService.bannerVisible$;
@@ -129,6 +131,7 @@ export class App implements OnDestroy {
 
   async ngOnInit(): Promise<void> {
     if (!this.platform.ANDROID) return;
+    this.appUpdateService.verificarActualizacion();
     this.backButtonListener = await CapacitorApp.addListener('backButton',
       ({ canGoBack }) => {
         // Permite a modales abiertos cerrarse antes de navegar atrás
