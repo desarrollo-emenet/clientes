@@ -21,7 +21,7 @@ export class ObservableService {
 
     this.clienteSubject.next({
       ...clienteActual, ...informacion,
-      avatarUrl: informacion?.avatarUrl ?? clienteActual.avatarUrl ?? null
+      avatarUrl: informacion?.avatarUrl ?? clienteActual.avatarUrl ?? 'https://api.dicebear.com/11.x/sprouts/svg?seed=Bente'
     });
 
     this.nitificationSubject.next(notify);
