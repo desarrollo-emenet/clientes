@@ -66,9 +66,23 @@
                         </div>
                     </div>
                 </div>
+                <br>
 
                 <div class="form-section" *ngIf="puedeReportar">
 
+                    <!-- TELEFONO -->
+                    <div>
+                        <label class="form-label">Teléfono</label>
+                        <input type="text" formControlName="telefono" class="form-control custom-input"
+                            placeholder="Número de teléfono" (input)="soloNumeros($event, 'telefono', 10)">
+                        <div *ngIf="f['telefono'].invalid && (f['telefono'].dirty || f['telefono'].touched)"
+                            class="mt-1 text-danger small">
+                            <span *ngIf="f['telefono'].errors?.['required']">Requerido.</span>
+                            <span *ngIf="f['telefono'].errors?.['pattern']"> Formato inválido.</span>
+                        </div>
+                    </div>
+
+                    <br>
                     <label class="form-label">
                         ¿Qué problema estás presentando? <span>*</span>
                     </label>
@@ -77,49 +91,50 @@
                         Selecciona la opción que mejor describa lo que sucede con tu servicio.
                     </p>
 
-                    <div class="problem-grid">
-
+                    <div class="problem-grid" role="group" aria-label="Selecciona el tipo de problema">
                         @for (problema of problemas; track problema.id) {
+                        @let isSelected = reportForm.get('problema')?.value === problema.id;
 
-                        <button type="button" class="problem-option"
-                            [class.selected]="reportForm.get('problema')?.value === problema.id"
-                            [attr.aria-pressed]="reportForm.get('problema')?.value === problema.id"
-                            (click)="seleccionarProblema(problema.id)">
+                        <button type="button" class="problem-option" [class.selected]="isSelected"
+                            [attr.aria-pressed]="isSelected" (click)="seleccionarProblema(problema.id)">
 
                             <div class="problem-icon">
                                 <i class="fa-solid" [class]="problema.icono"></i>
                             </div>
-                            <span>{{ problema.nombre }}</span>
-                            <i class="fa-solid fa-circle-check check-icon"
-                                *ngIf="reportForm.get('problema')?.value === problema.id"> </i>
+
+                            <span class="problem-label">{{ problema.nombre }}</span>
+
+                            <span class="selection-indicator" aria-hidden="true">
+                                @if (isSelected) {
+                                <i class="fa-solid fa-check"></i>
+                                }
+                            </span>
                         </button>
                         }
-
                     </div>
-
-                    <!-- Descripción -->
                     <small class="text-danger"
                         *ngIf="reportForm.get('problema')?.invalid && reportForm.get('problema')?.touched">
                         Selecciona el problema que estás presentando.
                     </small>
 
+                    <!-- Descripción -->
                     <div class="description-section">
 
                         <label class="form-label"> Cuéntanos qué sucede <span>*</span> </label>
 
                         <textarea class="form-control report-textarea" rows="4" maxlength="500"
-                            formControlName="descripcion"
-                            placeholder="Describe brevemente el problema que estás experimentando...">
-                    </textarea>
-                    <div *ngIf="f['descripcion'].invalid && (f['descripcion'].dirty || f['descripcion'].touched)"
-                    class="mt-1 text-danger small">
-                    <span *ngIf="f['descripcion'].errors?.['required']">Requerido.</span>
-                    <span *ngIf="f['descripcion'].errors?.['maxlength']">Excede el límite de caracteres.</span>
-                  </div>
+                            formControlName="detalle"
+                            placeholder="Describe brevemente el detalle que estás experimentando...">
+                        </textarea>
+                        <div *ngIf="f['detalle'].invalid && (f['detalle'].dirty || f['detalle'].touched)"
+                            class="mt-1 text-danger small">
+                            <span *ngIf="f['detalle'].errors?.['required']">Requerido.</span>
+                            <span *ngIf="f['detalle'].errors?.['maxlength']">Excede el límite de caracteres.</span>
+                        </div>
 
                         <div class="textarea-footer">
-                            <small>Incluye detalles que nos ayuden a solucionar tu problema.</small>
-                            {{ reportForm.get('descripcion')?.value?.length || 0 }}/500
+                            <small>Puedes editar o complementar este mensaje con más detalles.</small>
+                            {{ reportForm.get('detalle')?.value?.length || 0 }}/500
                         </div>
 
                     </div>
@@ -181,10 +196,8 @@
                         </button>
 
                         <button type="submit" class="btn-submit">
-                            <i class="fa-solid" 
-                                [class.fa-paper-plane]="!loadingReporte"
-                                [class.fa-spinner]="loadingReporte" 
-                                [class.fa-spin]="loadingReporte">
+                            <i class="fa-solid" [class.fa-paper-plane]="!loadingReporte"
+                                [class.fa-spinner]="loadingReporte" [class.fa-spin]="loadingReporte">
                             </i>
 
                             {{ loadingReporte ? 'Enviando reporte...' : 'Enviar reporte' }}

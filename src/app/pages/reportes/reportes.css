@@ -277,72 +277,110 @@
 ======================================== */
 
 
-/* Opciones de problemas */
-
 .problem-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  /* Cuadrícula simétrica de 2x2 para las 4 opciones */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
 }
 
 .problem-option {
-  position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 10px;
-  min-height: 105px;
+  align-items: center;
+  gap: 14px;
   width: 100%;
-  padding: 15px;
-  border: 1px solid #e6eaf0;
-  border-radius: 12px;
-  background: #fff;
+  min-height: 68px;
+  padding: 14px 18px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
   text-align: left;
   cursor: pointer;
-  transition: all .2s ease;
-}
-
-.problem-option:hover {
-  border-color: #8aafd5;
-  background: #f8fbff;
-}
-
-.problem-option.selected {
-  border-color: #0b4e94;
-  background: #f0f6fd;
-  box-shadow: 0 0 0 2px rgba(11, 78, 148, .07);
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease;
 }
 
 .problem-icon {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: #eef3f8;
-  color: #526d89;
-  font-size: 15px;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 16px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.problem-label {
+  flex: 1;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: color 0.2s ease;
+}
+
+.selection-indicator {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid #cbd5e1;
+  background: transparent;
+  color: #ffffff;
+  font-size: 11px;
+  transition: all 0.2s ease;
+}
+
+/* Hover */
+.problem-option:hover {
+  border-color: #93c5fd;
+  background: #f8fbff;
+}
+
+.problem-option:hover .problem-icon {
+  background: #e0f2fe;
+  color: #0b4e94;
+}
+
+.problem-option:hover .selection-indicator {
+  border-color: #93c5fd;
+}
+
+.problem-option:active {
+  transform: scale(0.99);
+}
+
+/* Seleccionado */
+.problem-option.selected {
+  border-color: #0b4e94;
+  background: #f0f7ff;
+  box-shadow: 0 0 0 1px #0b4e94;
 }
 
 .problem-option.selected .problem-icon {
-  background: #dceafb;
-  color: #0b4e94;
+  background: #0b4e94;
+  color: #ffffff;
 }
 
-.problem-option span {
-  color: #526174;
-  font-size: 12px;
-  font-weight: 600;
+.problem-option.selected .problem-label {
+  color: #0b4e94;
+  font-weight: 700;
 }
 
-.check-icon {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  color: #0b4e94;
-  font-size: 14px;
+.problem-option.selected .selection-indicator {
+  border-color: #0b4e94;
+  background: #0b4e94;
 }
 
 .description-section {
@@ -416,10 +454,6 @@
 }
 
 @media (max-width: 576px) {
-  .problem-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-  }
 
   .problem-option {
     min-height: 95px;
@@ -602,7 +636,8 @@
   }
 
   .problem-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 }
 
@@ -661,7 +696,8 @@
   }
 
   .problem-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .form-actions {
@@ -681,4 +717,28 @@
   .textarea-footer {
     flex-wrap: wrap;
   }
+}
+
+
+.custom-input {
+  width: 100%;
+  height: 56px;
+  border-radius: 16px !important;
+  border: 1px solid #dbe4f0 !important;
+  background: rgba(255, 255, 255, .8) !important;
+  transition: .25s ease;
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, .03);
+}
+
+.custom-input {
+  padding: 0 16px;
+  color: #3b3e47e0;
+  font-size: .95rem;
+}
+
+.custom-input:focus {
+  border-color: #0b4e94 !important;
+  box-shadow:
+    0 0 0 4px rgba(59, 130, 246, .10);
 }

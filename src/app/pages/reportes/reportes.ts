@@ -46,12 +46,10 @@ export class Reportes {
   ];
 
   readonly problemas = [
-    { id: 'internet_lento', nombre: 'Internet lento', icono: 'fa-gauge-high' },
-    { id: 'wifi', nombre: 'Problemas con WiFi', icono: 'fa-network-wired' },
-    { id: 'sin_internet', nombre: 'Sin internet', icono: 'fa-wifi' },
-    { id: 'conexion', nombre: 'Problema de conexión', icono: 'fa-plug' },
-    { id: 'equipos', nombre: 'Problemas con equipos', icono: 'fa-computer' },
-    { id: 'otro', nombre: 'Otro problema', icono: 'fa-circle-question' }
+    { id: '6', nombre: 'Internet lento', icono: 'fa-gauge-high', plantillaDetalle: 'Presento lentitud en mi servicio.' },
+    { id: '7', nombre: 'Sin internet', icono: 'fa-wifi', plantillaDetalle: 'No tengo conexión a internet.' },
+    { id: '8', nombre: 'Servicio intermitente', icono: 'fa-plug', plantillaDetalle: 'La conexión es de forma intermitente.' },
+    { id: '9', nombre: 'Otro problema', icono: 'fa-circle-question', plantillaDetalle: '' },
   ];
 
   constructor(
@@ -74,14 +72,17 @@ export class Reportes {
       return;
     }
     await this.loadClientData(numeroCliente);
+    await this.cargarInfo();
   }
 
   private crearFormulario(): void {
     this.reportForm = this.fb.group({
       cliente: ['', Validators.required],
+      telefono: [null, [Validators.required, Validators.pattern(/^\d{3}-\d{3}-\d{4}$/)]],
       problema: ['', Validators.required],
-      descripcion: ['', [Validators.required, Validators.maxLength(500)]],
-      evidencia: [null as File | null]
+      detalle: ['', [Validators.required, Validators.maxLength(500)]],
+      evidencia: [null as File | null],
+      plataforma: ['mi emenet']
     });
   }
 
@@ -97,6 +98,10 @@ export class Reportes {
         cliente: cliente.cliente,
         problema: this.obtenerProblemaInicial(cliente)
       });
+      const problemaInicial = this.obtenerProblemaInicial(cliente);
+      if (problemaInicial) {
+        this.seleccionarProblema(problemaInicial, false);
+      }
       this.ObservableService.actualizarObs(cliente, this.calculo.construirNotificaciones(cliente), servicios);
       //console.log('Datos del cliente cargados correctamente:', cliente, servicios);
     } catch (error) {
@@ -117,27 +122,50 @@ export class Reportes {
     return clasificacion === 'INA' || estado === 'activo';
   }
 
-  seleccionarProblema(id: string): void {
-    const control = this.f['problema'];
-    control.setValue(id);
-    control.markAsTouched();
+
+  seleccionarProblema(id: string, isTouch: boolean = false): void {
+    const problemaControl = this.reportForm.get('problema');
+    const detalleControl = this.reportForm.get('detalle');
+
+    problemaControl?.setValue(id);
+    if (isTouch) {
+      problemaControl?.markAsTouched();
+    }
+
+    if (!detalleControl) return;
+
+    const nuevaPlantilla = this.problemas.find((p) => p.id === id)?.plantillaDetalle ?? '';
+    const valorActual = (detalleControl.value || '').trim();
+    const esPlantillaAutomatica = this.problemas.some(
+      (p) => p.plantillaDetalle.trim() === valorActual
+    );
+
+    if (!valorActual || esPlantillaAutomatica) {
+      detalleControl.setValue(nuevaPlantilla);
+
+      if (isTouch) {
+        detalleControl.markAsDirty();
+      }
+      detalleControl.updateValueAndValidity();
+    }
   }
+
 
   private obtenerProblemaInicial(cliente: infoCliente): string {
 
     const clasificacion = cliente.clasificacion?.toUpperCase();
     const estado = cliente.infoRed?.estado?.toLowerCase();
     const estadoFibra = cliente.infoRed?.estadoFibra?.toLowerCase();
-    if (clasificacion === 'INA') { return 'internet_lento'; }
+    if (clasificacion === 'INA') { return '6'; }
     if (estado !== 'activo') { return ''; }
 
     switch (estadoFibra) {
       case 'waiting':
-        return 'sin_internet';
+        return '7';
       case 'bound':
-        return 'internet_lento';
+        return '6';
       default:
-        return 'otro';
+        return '8';
     }
   }
 
@@ -259,8 +287,11 @@ export class Reportes {
 
     //const formData = new FormData();
     formData.append('cliente', raw.cliente);
+    formData.append('telefono', raw.telefono.replace(/\D/g, ''));
     formData.append('problema', raw.problema);
-    formData.append('descripcion', raw.descripcion);
+    formData.append('detalle', raw.detalle);
+    formData.append('plataforma', raw.plataforma);
+
     if (this.archivoSeleccionado) {
       formData.append('evidencia', this.archivoSeleccionado);
     }
@@ -298,6 +329,17 @@ export class Reportes {
     });
 
     this.limpiarArchivo();
+  }
+
+  soloNumeros(event: Event, controlName: string, maxLength: number, isFormateado: boolean = true): void {
+    this.user.soloNumeros(event, this.reportForm, controlName, maxLength, isFormateado);
+  }
+
+  private cargarInfo(): void {
+    const telefono = this.infoCliente.telefono?.replace(/\s/g, '').substring(0, 10) ?? '';
+    const telefonoFormateado = this.user.formatearTextoTelefono(telefono);
+    this.reportForm.patchValue({ telefono: telefonoFormateado });
+
   }
 
 
