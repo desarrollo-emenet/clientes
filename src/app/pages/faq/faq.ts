@@ -7,6 +7,7 @@ import { ObservableService } from '../../services/utility/observable.service';
 import { HttpService } from '../../services/utility/http.service';
 import { ClientService } from '../../services/user/clientService';
 import { UserService } from '../../services/user/user-service';
+import { ContactoService } from '../../services/utility/contacto.service';
 
 const ZOOM_MIN = 1;
 const ZOOM_MAX = 3;
@@ -41,6 +42,7 @@ export class FAQ {
   constructor(
       private user: UserService,
       private clientS: ClientService, private calculo: CalculoService,
+      protected contactoService: ContactoService,
      protected http: HttpService, private ObservableService: ObservableService) { }
 
   async ngOnInit(): Promise<void> {

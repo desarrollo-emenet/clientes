@@ -1135,6 +1135,7 @@
   align-items: center;
   gap: 8px;
   padding: 12px 26px;
+  border: none; 
   border-radius: 999px;
   background: linear-gradient(135deg, var(--accent, #0b4e94), var(--accent2, #2563eb));
   color: #fff;

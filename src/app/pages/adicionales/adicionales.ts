@@ -11,6 +11,7 @@ import { CalculoService } from '../../services/utility/calculo.service';
 import { HttpService } from '../../services/utility/http.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { ContactoService } from '../../services/utility/contacto.service';
 
 
 @Component({
@@ -31,7 +32,7 @@ export class Adicionales implements OnDestroy {
   productos = Object.values(PRODUCTOS);
 
   constructor(private user: UserService, private ObservableService: ObservableService, private clientS: ClientService,
-    private calculo: CalculoService, private http: HttpService
+    private calculo: CalculoService, private http: HttpService, protected contactoService: ContactoService,
   ) {
     const clienteActivo = this.user.obtenerServicioActivo();
     this.ObservableService.cliente$.subscribe((info: any) => {
@@ -179,16 +180,12 @@ export class Adicionales implements OnDestroy {
   }
 
   private redirigirAWhatsApp(mensaje: string): void {
-    const numeroWhatsApp = '5217131334557';
-    const mensajeCodificado = encodeURIComponent(mensaje);
-    const urlWhatsApp = `https://api.whatsapp.com/send?phone=` +
-      `${numeroWhatsApp}&text=${mensajeCodificado}`;
-    window.open(urlWhatsApp, '_blank');
+    this.contactoService.contactSupport('5217131334557', mensaje);
   }
 
   solicitarOpcion(opcion: string): void {
     this.redirigirAWhatsApp(
-      `Hola, quiero información sobre el punto de venta My Business POS: ${opcion}`
+      `me gustaria recibir información sobre el punto de venta My Business POS: ${opcion}`
     );
   }
 
@@ -196,23 +193,22 @@ export class Adicionales implements OnDestroy {
     evento.preventDefault();
     const formulario = evento.target as HTMLFormElement;
     const campos = new FormData(formulario);
+
     this.redirigirAWhatsApp(this.constructoresMensaje[servicio]?.(campos)
-      ?? `Hola, quiero solicitar una cotización de: ${servicio}`
+      ?? `Me gustaria solicitar una cotización de: ${servicio}`
     );
     formulario.reset();
   }
 
   private readonly constructoresMensaje: Record<string, (campos: FormData) => string> = {
-    camaras: campos => this.construirMensaje('Hola, quiero cotizar cámaras de seguridad.',
+    camaras: campos => this.construirMensaje('Me gustaria cotizar cámaras de seguridad.',
       campos, 'Cantidad de cámaras', 'cantidadCamaras', 'Tipo de instalación', 'tipoInstalacion'),
-    web: campos => this.construirMensaje('Hola, quiero cotizar una página web.',
+    web: campos => this.construirMensaje('Me gustaria cotizar una página web.',
       campos, 'Tipo de página', 'tipoPagina')
   };
 
   private construirMensaje(titulo: string, campos: FormData, ...camposExtra: string[]): string {
-    const nombre = String(campos.get('nombre') ?? '').trim();
-    const telefono = String(campos.get('telefono') ?? '').replace(/\D/g, '');
-    const datos = [`*Nombre:* ${nombre}`, `*Teléfono:* ${telefono}`];
+    const datos = [];
     for (let i = 0; i < camposExtra.length; i += 2) {
       datos.push(`*${camposExtra[i]}:* ${campos.get(camposExtra[i + 1]) ?? ''}`);
     }

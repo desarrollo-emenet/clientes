@@ -213,8 +213,9 @@
           </p>
 
           <div class="help-panel__contactos">
-            <a class="help-panel__btn help-panel__btn--wa" target="_blank" rel="noopener noreferrer" [href]="'https://wa.me/7133475658?text=' +
-                'Hola,%20no%20conozco%20mi%20numero%20de%20cliente'">
+            <button class="help-panel__btn help-panel__btn--wa" target="_blank" rel="noopener noreferrer" 
+            (click)="contactoService.contactSupport('7131334557', 'Hola, necesito ayuda con el portal mi emenet.')">
+
               <span class="help-panel__btn-icon">
                 <i class="fa-brands fa-whatsapp"></i>
               </span>
@@ -223,7 +224,7 @@
                 <strong>WhatsApp</strong>
                 <small>Chat en línea</small>
               </span>
-            </a>
+            </button>
 
             <a class="help-panel__btn help-panel__btn--tel" href="tel:7131334557">
               <span class="help-panel__btn-icon">

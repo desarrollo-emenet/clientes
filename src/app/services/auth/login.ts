@@ -38,7 +38,6 @@ export class LoginS {
 
   //Login post
   login(credentials: LoginRequest): Observable<any> {
-    //console.log(credentials);
     return this.http.post<any>(`${this.apiUrl}/auth/login`, credentials);
   }
 

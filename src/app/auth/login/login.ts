@@ -12,6 +12,7 @@ import { ClientService } from '../../services/user/clientService';
 import { Capacitor } from '@capacitor/core';
 import { Directory, Filesystem } from '@capacitor/filesystem';
 import { FileOpener } from '@capawesome-team/capacitor-file-opener';
+import { ContactoService } from '../../services/utility/contacto.service';
 
 @Component({
   selector: 'app-login',
@@ -40,7 +41,8 @@ export class Login implements OnInit {
     private router: Router,
     private api: LoginS,
     protected http: HttpService,
-    private clientS: ClientService
+    private clientS: ClientService,
+    protected contactoService: ContactoService,
   ) {
     this.loginForm = this.fb.group({
       cliente: ['', [Validators.required]],

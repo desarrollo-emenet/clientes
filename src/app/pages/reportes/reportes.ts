@@ -271,7 +271,6 @@ export class Reportes {
 
       console.log('Datos enviados:');
       formData.forEach((value, key) => { console.log(key, value); });
-      //api al back
       this.limpiarFormulario();
     } catch (error) {
       console.error('Error al enviar el reporte:', error);

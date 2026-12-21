@@ -49,11 +49,11 @@
                   ¿Te falta vincular tu correo? <em>¡Hazlo ahora!</em>
                 </span>
                 <div class="support-buttons">
-                  <a class="btn-soporte btn-whatsapp" target="_blank" [href]="'https://wa.me/7133475658?text=' +
-                      'Hola,%20no%20conozco%20mi%20numero%20de%20cliente'">
+                  <button class="btn-soporte btn-whatsapp" target="_blank" 
+                    (click)="contactoService.contactSupport('7133475658', 'Hola, necesito ayuda con el portal mi emenet.')">
                     <i class="fa-brands fa-whatsapp fa-lg" style="color: rgb(255, 255, 255);"></i>
-                    Chat de WhatsApp
-                  </a>
+                    Chat de WhatsApp 
+                  </button>
                   <a class="btn-soporte btn-telefono" href="tel:7131334557">
                     <i class="fa-solid fa-phone fa-lg" style="color: rgb(23, 122, 196);"></i>
                     Llamar a Soporte

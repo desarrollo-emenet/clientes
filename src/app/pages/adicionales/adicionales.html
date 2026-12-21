@@ -109,9 +109,9 @@
                         <li>Calidad HD</li>
                     </ul>
                     <div class="modal-cta">
-                        <a href="https://api.whatsapp.com/send?phone=5217131334557&text=Hola,%20quiero%20información%20sobre%20telefonía"
+                        <button (click)="contactoService.contactSupport('7133475658', 'me pueden proporcionar informacion sobre la telefonia')" 
                             class="modal-btn-wp" target="_blank">WhatsApp
-                        </a>
+                        </button>
                     </div>
                 </div>
 
@@ -150,7 +150,7 @@
                 </div>
             </div>
             <form class="cotizar-form" (submit)="enviarCotizacion($event, 'camaras')">
-                <div class="form-row">
+                <!--<div class="form-row">
                     <div class="form-field"><label>Tu nombre</label>
                         <input type="text" placeholder="Nombre completo" required name="nombre" autocomplete="off"
                             (input)="soloTexto($event)" />
@@ -160,7 +160,7 @@
                         <input type="tel" [(ngModel)]="telefono" placeholder="713 000 0000" required name="telefono"
                             (input)="soloNumeros($event)" autocomplete="off" />
                     </div>
-                </div>
+                </div>-->
 
                 <div class="form-field">
                     <label>¿Cuántas cámaras necesitas? (Bajo disponibilidad)</label>
@@ -279,16 +279,41 @@
 
 
             <div class="modal-cta">
-                <a href="https://api.whatsapp.com/send?phone=5217131334557&text=Hola,%20quiero%20información%20sobre%20GPS%20para%20vehículos"
+                <button (click)="contactoService.contactSupport('7131334557', 'pueden proporcionarme informacion sobre GPS para vehiculos.')"
                     class="modal-btn-wp" target="_blank">
                     Solicitar por WhatsApp
-                </a>
+            </button>
             </div>
         </app-modal-base>
 
         <!-- MODAL: PÁGINAS WEB -->
         <app-modal-base *ngIf="modalActivo === 'web'" titulo="Páginas Web con Dominio"
             subtitulo="Tu presencia digital profesional" icono="fa-globe" clase="web" (cerrar)="cerrarModal()">
+            <form class="cotizar-form" (submit)="enviarCotizacion($event, 'web')">
+                <!--<div class="form-row">
+                    <div class="form-field">
+                        <label>Tu nombre</label>
+                        <input type="text" placeholder="Nombre completo" required name="nombre" autocomplete="off"
+                            (input)="soloTexto($event)" />
+                    </div>
+                    <div class="form-field">
+                        <label>Teléfono</label>
+                        <input type="tel" [(ngModel)]="telefono" placeholder="713 000 0000" required name="telefono"
+                            (input)="soloNumeros($event)" autocomplete="off" />
+                    </div>
+                </div>-->
+                <div class="form-field">
+                    <label>¿Qué tipo de página necesitas?</label>
+                    <select name="tipoPagina">
+                        <option>Página informativa / Presentación</option>
+                        <option>Tienda en línea</option>
+                        <option>Landing page</option>
+                        <option>Blog o noticias</option>
+                        <option>Otro</option>
+                    </select>
+                </div>
+
+                
             <div class="web-features">
                 <div class="web-feature">
                     <i class="fa-solid fa-globe"></i>
@@ -321,32 +346,7 @@
                     </div>
                 </div>
             </div>
-
-            <form class="cotizar-form" (submit)="enviarCotizacion($event, 'web')">
-                <div class="form-row">
-                    <div class="form-field">
-                        <label>Tu nombre</label>
-                        <input type="text" placeholder="Nombre completo" required name="nombre" autocomplete="off"
-                            (input)="soloTexto($event)" />
-                    </div>
-                    <div class="form-field">
-                        <label>Teléfono</label>
-                        <input type="tel" [(ngModel)]="telefono" placeholder="713 000 0000" required name="telefono"
-                            (input)="soloNumeros($event)" autocomplete="off" />
-                    </div>
-                </div>
-                <div class="form-field">
-                    <label>¿Qué tipo de página necesitas?</label>
-                    <select name="tipoPagina">
-                        <option>Página informativa / Presentación</option>
-                        <option>Tienda en línea</option>
-                        <option>Landing page</option>
-                        <option>Blog o noticias</option>
-                        <option>Otro</option>
-                    </select>
-                </div>
-
-                <button type="submit" class="form-submit">Solicitar información</button>
+            <button type="submit" class="form-submit">Solicitar información</button>
             </form>
         </app-modal-base>
 
@@ -420,7 +420,7 @@
 
                     <!-- CTA Button -->
                     <div class="product-modal-cta">
-                        <a href="https://api.whatsapp.com/send?phone=5217131334557&text=Hola,%20quiero%20adquirir%20el%20producto%20{{ productoSeleccionado.nombre }}%20con%20un%20precio%20de%20{{ productoSeleccionado.precio }}"
+                        <a href="https://wa.me/7131334557?text=Hola, estoy interesado en adquirir el producto {{ productoSeleccionado.nombre }}"
                             class="btn-contactar" target="_blank">
                             <i class="fa-solid fa-cart-shopping"></i> Contactar para comprar
                         </a>

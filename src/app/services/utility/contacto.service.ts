@@ -6,7 +6,9 @@ import { Injectable } from '@angular/core';
 export class ContactoService {
   public contactSupport(telefono: string, texto: string) {
     const phone = telefono;
-    const text = encodeURIComponent(texto);
+    const numeroCliente = localStorage.getItem('servicio_activo');
+    const mensajeCompleto = numeroCliente ? `Soy el cliente ${numeroCliente}, ${texto} .`: texto;
+    const text = encodeURIComponent(mensajeCompleto);
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
   }
 }
