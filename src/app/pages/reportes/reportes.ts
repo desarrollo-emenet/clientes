@@ -252,7 +252,7 @@ export class Reportes {
     this.processFile(file);
   }
 
-  enviarReporte(): void {
+  async enviarReporte(): Promise<void> {
     if (!this.puedeReportar) {
       toast.error('No puedes enviar un reporte en este momento.');
       return;
@@ -267,13 +267,15 @@ export class Reportes {
     this.loadingReporte = true;
 
     try {
-      const formData = this.crearFormData();
-
-      console.log('Datos enviados:');
-      formData.forEach((value, key) => { console.log(key, value); });
+      //const formData = this.crearFormData();
+      await firstValueFrom(this.clientS.enviarReporte(this.crearFormData()));
+      toast.success('Datos enviados');
+      //console.log('Datos enviados:');
+      //formData.forEach((value, key) => { console.log(key, value); });
       this.limpiarFormulario();
     } catch (error) {
-      console.error('Error al enviar el reporte:', error);
+      toast.error('Error al enviar el reporte');
+      //console.error('Error al enviar el reporte:', error);
     } finally {
       this.loadingReporte = false;
     }

@@ -129,6 +129,12 @@ export class ClientService {
     return this.http.get(`${url}`, { responseType: 'blob' });
   }
 
+  //reportes
+  enviarReporte(data: any): Observable<any>{
+    const headers = this.getHeaders(true);
+    return this.http.post<any>(`${this.apiUrl2}/reportes-clienteV2`, data, { headers: headers });
+  }
+
   //pdf informe 
   obtenerLink(cliente: string): Observable<any> {
     const headers = this.getHeaders(true);
