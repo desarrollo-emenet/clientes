@@ -40,7 +40,7 @@
                         <div class="ont-img-placeholder">
                             <!-- Imagen 1 puertos-->
                             <img class="img-clickable" src="../../../assets/img/ont/puertos.webp"
-                                alt="Puertos y botones del ONT" 
+                                alt="Puertos y botones del ONT"
                                 (click)="abrirModal('../../../assets/img/ont/puertos.webp')">
                             <div class="ont-grid">
                                 <div class="ont-card">
@@ -62,7 +62,7 @@
                             </div>
                             <!-- Imagen 2 wlan-->
                             <img class="img-clickable" src="../../../assets/img/ont/wlan.webp"
-                                alt="Botones WLAN y WPS del ONT" 
+                                alt="Botones WLAN y WPS del ONT"
                                 (click)="abrirModal('../../../assets/img/ont/wlan.webp')">
                             <div class="ont-grid">
                                 <div class="ont-card">
@@ -81,8 +81,7 @@
                             </div>
                             <!-- Imagen 3 reset-->
                             <img class="img-clickable" src="../../../assets/img/ont/reset.webp"
-                                alt="Botón Reset del ONT" 
-                                (click)="abrirModal('../../../assets/img/ont/reset.webp')">
+                                alt="Botón Reset del ONT" (click)="abrirModal('../../../assets/img/ont/reset.webp')">
                             <div class="ont-grid">
                                 <div class="ont-card">
                                     <div class="ont-num">6</div>
@@ -101,7 +100,7 @@
                             </div>
                             <!-- Imagen 4 puertoOptico-->
                             <img class="img-clickable" src="../../../assets/img/ont/puertoOptico.webp"
-                                alt="Puerto óptico SC/APC del ONT" 
+                                alt="Puerto óptico SC/APC del ONT"
                                 (click)="abrirModal('../../../assets/img/ont/puertoOptico.webp')">
                             <div class="ont-grid">
                                 <div class="ont-card">
@@ -119,8 +118,7 @@
 
                         <div class="ont-img-placeholder">
                             <img class="img-clickable" src="../../../assets/img/ont/leds.webp"
-                                alt="Indicadores LED del ONT" 
-                                (click)="abrirModal('../../../assets/img/ont/leds.webp')">
+                                alt="Indicadores LED del ONT" (click)="abrirModal('../../../assets/img/ont/leds.webp')">
                         </div>
 
                         <table class="ont-table">
@@ -423,11 +421,28 @@
                             <div class="q-icon">+</div>
                         </summary>
                         <div class="faq-content">
-                            Embot: <a (click)="contactoService.contactSupport('7133475658', 'tengo un problema con el servicio de internet')">713 347 5658</a> Asistente
-                            virtual<br>
+                            Embot: <a (click)="contactoService.embotSupport()">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="embot-icon">
+                                    <g>
+                                        <path d="M12 6V2H8" />
+                                        <path d="m8 18-4 4V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2Z" />
+                                        <path d="M2 12h2" />
+                                        <path d="M9 11v2" class="eye-l" />
+                                        <path d="M15 11v2" class="eye-r" />
+                                        <path d="M20 12h2" />
+                                    </g>
+                                </svg>
+                                Asistente virtual
+                            </a> <br>
                             Tel: <a href="tel:7131334557">713 133 4557</a><br>
-                            WhatsApp: <a (click)="contactoService.contactSupport('527291792524', 'tengo un problema con el servicio de internet')" target="_blank">729 179 2524</a><br>
-                            Zona Ixtlahuaca/Jiquipilco/Temoaya: <a (click)="contactoService.contactSupport('527291792524', 'tengo un problema con el servicio de internet')" target="_blank">713 347 3674</a><br>
+                            WhatsApp: <a
+                                (click)="contactoService.contactSupport('527291792524', 'tengo un problema con el servicio de internet')"
+                                target="_blank">729 179 2524</a><br>
+                            Zona Ixtlahuaca/Jiquipilco/Temoaya: <a
+                                (click)="contactoService.contactSupport('527291792524', 'tengo un problema con el servicio de internet')"
+                                target="_blank">713 347 3674</a><br>
                             Correo: <a href="mailto:clientes@emenet.mx">clientes@emenet.mx</a>
                         </div>
                     </details>
@@ -624,8 +639,8 @@
                         <span class="support-badge">Atención Directa</span>
                         <div class="support-status-group">
                             <span class="status-dot"></span>
-                                <a (click)="contactoService.contactSupport('7133475658', 'necesito ayuda')"
-                                target="_blank" class="status-link">Embot en línea</a>
+                            <a (click)="contactoService.contactSupport('7131334557', 'necesito ayuda')" target="_blank"
+                                class="status-link">Embot en línea</a>
                         </div>
                     </div>
                     <h3>¿Necesitas ayuda adicional?</h3>
@@ -634,7 +649,7 @@
                 </div>
             </div>
             <div class="support-actions">
-                <a (click)="contactoService.contactSupport('7133475658', 'necesito ayuda')"
+                <a (click)="contactoService.contactSupport('7131334557', 'necesito ayuda')"
                     class="btn-contact btn-whatsapp" target="_blank">
                     <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
                         xml:space="preserve" fill="currentColor">
@@ -642,7 +657,7 @@
                             d="M16.6 14c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.2-.5-.5-1-1.1-1.4-1.7-.1-.2 0-.4.1-.5s.2-.3.4-.4c.1-.1.2-.3.2-.4.1-.1.1-.3 0-.4S9.7 8.5 9.5 8c-.1-.7-.3-.7-.5-.7h-.5c-.2 0-.5.2-.6.3Q7 8.5 7 9.7c.1.9.4 1.8 1 2.6 1.1 1.6 2.5 2.9 4.2 3.7.5.2.9.4 1.4.5.5.2 1 .2 1.6.1.7-.1 1.3-.6 1.7-1.2.2-.4.2-.8.1-1.2zm2.5-9.1C15.2 1 8.9 1 5 4.9c-3.2 3.2-3.8 8.1-1.6 12L2 22l5.3-1.4c1.5.8 3.1 1.2 4.7 1.2 5.5 0 9.9-4.4 9.9-9.9.1-2.6-1-5.1-2.8-7m-2.7 14c-1.3.8-2.8 1.3-4.4 1.3-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3c-2.4-4-1.2-9 2.7-11.5S16.6 3.7 19 7.5c2.4 3.9 1.3 9-2.6 11.4" />
                     </svg> Chat de WhatsApp
                 </a>
-                <a (click)="contactoService.contactSupport('7133475658', 'necesito ayuda')"
+                <a (click)="contactoService.contactSupport('7131334557', 'necesito ayuda')"
                     class="btn-contact btn-whatsapp" target="_blank">
                     <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
                         xml:space="preserve" fill="currentColor">

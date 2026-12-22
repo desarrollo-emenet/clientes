@@ -14,6 +14,11 @@ import { infoCliente } from '../../models/info-cliente';
 import { Preloader } from '../../shared/preloader/preloader';
 import { AvatarModule } from 'primeng/avatar';
 
+export interface Aviso {
+  titulo: string;
+  mensaje: string;
+}
+
 @Component({
   selector: 'app-dashboard',
   imports: [RouterLink, CurrencyPipe, CommonModule, Preloader, AvatarModule],
@@ -21,8 +26,20 @@ import { AvatarModule } from 'primeng/avatar';
   styleUrl: './dashboard.css'
 })
 export class Dashboard implements OnInit {
+
+  avisos: Aviso[] = [
+  {
+    titulo: 'Mantenimiento programado',
+    mensaje: 'El día viernes 25 realizaremos mejoras en nuestra red de 02:00 a 04:00 AM. El servicio podría presentar intermitencias.'
+  },
+  {
+    titulo: 'Corte de fibra',
+    mensaje: 'No manipule ni altere su equipo, personal ya se encuentra laborando para restablecer el servicio.'
+  }
+];
+
   mostrarMensaje!: boolean;
-  tipoMensaje: 'baja' | 'adeudo' | null = null;
+  tipoMensaje: 'baja' | 'adeudo' | 'aviso' | null = null;
   tutorialAbierto = false;
   tutorialSeleccionado: 'estadoCuenta' | 'registrarPago' | null = null;
 
@@ -99,6 +116,13 @@ export class Dashboard implements OnInit {
     if (dia >= 5 && Number(cliente.deuda) > 0) {
       this.tipoMensaje = 'adeudo'; this.mostrarMensaje = true;
     }
+
+    //realziar cambio para mostrar avisos cuando haya algo
+    if(cliente.pais === 'Mexico'){
+      this.tipoMensaje = 'aviso'; this.mostrarMensaje = true;
+      return
+    }
+
   }
 
   abrirTutorial(tutorial: 'estadoCuenta' | 'registrarPago'): void {

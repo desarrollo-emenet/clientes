@@ -11,4 +11,10 @@ export class ContactoService {
     const text = encodeURIComponent(mensajeCompleto);
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
   }
+
+  public embotSupport(){
+    const numeroCliente = localStorage.getItem('servicio_activo');
+    window.open(`https://emenet.mx/?cliente=${numeroCliente}`, '_blank');
+  }
 }
+

@@ -76,8 +76,8 @@
             </div>
             <span class="action-label">Probar<br>velocidad</span>
           </button>
-          <button class="action-item" type="button" 
-            (click)="contactoService.contactSupport('7133475658', 'Hola, necesito ayuda con el portal mi emenet.')">
+          <button class="action-item" type="button"
+            (click)="contactoService.embotSupport()">
             <div class="action-icon action-icon-green">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="embot-icon">
@@ -243,9 +243,36 @@
           Contratar servicio
         </button>
         <button class="btn btn-secondary mt-3"
-          (click)="contactoService.contactSupport('7133475658', 'Estoy interesado en recontratar el servicio.')">Soporte WhatsApp</button>
+          (click)="contactoService.contactSupport('7131334557', 'Estoy interesado en recontratar el servicio')">Soporte
+          WhatsApp</button>
       </div>
     </ng-container>
+
+    <ng-container *ngIf="tipoMensaje === 'aviso' && !tutorialAbierto">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-semibold">
+          Aviso importante
+        </span>
+      </div>
+
+      <div *ngFor="let item of avisos; let last = last"
+        class="p-3 rounded-3 bg-light border-start border-4 border-primary text-start" [class.mb-3]="!last">
+        <h5 class="fw-bold text-dark mb-1"> {{ item.titulo }} </h5>
+        <p class="text-secondary mb-0 lh-base" style="white-space: pre-line;"> {{ item.mensaje }} </p>
+      </div>
+
+      <div *ngIf="!avisos?.length" class="text-center py-4 text-muted">
+        No hay avisos nuevos por el momento.
+      </div>
+
+      <div class="d-flex flex-wrap gap-3 justify-content-center mt-4">
+        <button type="button" class="btn btn-primary px-4" (click)="mostrarMensaje = false">
+          Entendido
+        </button>
+      </div>
+    </ng-container>
+
+
 
     <ng-container *ngIf="tipoMensaje === 'adeudo' && !tutorialAbierto">
       <div class="payment-alert-icon">
