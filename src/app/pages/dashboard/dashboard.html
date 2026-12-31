@@ -248,7 +248,7 @@
       </div>
     </ng-container>
 
-    <ng-container *ngIf="tipoMensaje === 'aviso' && !tutorialAbierto">
+    <!--<ng-container *ngIf="tipoMensaje === 'aviso' && !tutorialAbierto">
       <div class="d-flex align-items-center justify-content-between mb-3">
         <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-semibold">
           Aviso importante
@@ -270,7 +270,7 @@
           Entendido
         </button>
       </div>
-    </ng-container>
+    </ng-container>-->
 
 
 
@@ -358,8 +358,7 @@
           <div class="tutorial-view__icon"><i class="fa-solid fa-circle-play"></i></div>
           <div>
             <h4>
-              {{ tutorialSeleccionado === 'estadoCuenta' ? 'Aprende a pagar desde estado de cuenta' : 'Aprende a
-              registrar tu pago' }}
+              {{ tutorialSeleccionado === 'estadoCuenta' ? 'Aprende a pagar desde estado de cuenta' : 'Aprende a registrar tu pago' }}
             </h4>
             <p>
               {{tutorialSeleccionado === 'estadoCuenta' ? 'Sigue el tutorial para conocer el proceso de pago en linea.'

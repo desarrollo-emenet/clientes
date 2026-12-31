@@ -118,10 +118,10 @@ export class Dashboard implements OnInit {
     }
 
     //realziar cambio para mostrar avisos cuando haya algo
-    if(cliente.pais === 'Mexico'){
+    /*if(cliente.pais === 'Mexico'){
       this.tipoMensaje = 'aviso'; this.mostrarMensaje = true;
       return
-    }
+    }*/
 
   }
 

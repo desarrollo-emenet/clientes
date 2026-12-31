@@ -81,7 +81,7 @@ export class Reportes {
       telefono: [null, [Validators.required, Validators.pattern(/^\d{3}-\d{3}-\d{4}$/)]],
       problema: ['', Validators.required],
       detalle: ['', [Validators.required, Validators.maxLength(500)]],
-      evidencia: [null as File | null],
+      image: [null as File | null],
       plataforma: ['mi emenet']
     });
   }
@@ -195,12 +195,12 @@ export class Reportes {
         ? await this.generatePreview(archivo)
         : 'assets/img/pdf.webp';
 
-      const evidenciaControl = this.reportForm.get('evidencia');
+      const imageControl = this.reportForm.get('image');
 
-      evidenciaControl?.setValue(archivo);
-      evidenciaControl?.markAsDirty();
-      evidenciaControl?.markAsTouched();
-      evidenciaControl?.updateValueAndValidity();
+      imageControl?.setValue(archivo);
+      imageControl?.markAsDirty();
+      imageControl?.markAsTouched();
+      imageControl?.updateValueAndValidity();
 
     } catch (error) {
       console.error('Error al procesar archivo:', error);
@@ -224,7 +224,7 @@ export class Reportes {
   eliminarArchivo(): void {
     this.archivoSeleccionado = null;
     this.imagePreview = null;
-    this.f['evidencia']?.reset(null);
+    this.f['image']?.reset(null);
   }
 
   onDragOver(event: DragEvent): void {
@@ -294,7 +294,7 @@ export class Reportes {
     formData.append('plataforma', raw.plataforma);
 
     if (this.archivoSeleccionado) {
-      formData.append('evidencia', this.archivoSeleccionado);
+      formData.append('image', this.archivoSeleccionado);
     }
     return formData;
   }
@@ -313,7 +313,7 @@ export class Reportes {
         ? this.obtenerProblemaInicial(this.infoCliente)
         : '',
       descripcion: '',
-      evidencia: null
+      image: null
     });
 
     this.limpiarArchivo();
@@ -326,7 +326,7 @@ export class Reportes {
         ? this.obtenerProblemaInicial(this.infoCliente)
         : '',
       descripcion: '',
-      evidencia: null
+      image: null
     });
 
     this.limpiarArchivo();

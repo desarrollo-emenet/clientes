@@ -53,7 +53,7 @@ export class UserMenuComponent implements OnInit {
 
   navigateTo(route: string): void {
     this.isDropdownOpen = false;
-    if ((route === '/visitas' || route === '/formas-de-pago' || route === '/formulario-pagos') && this.cliente.cliente) {
+    if ((route === '/visitas' || route === '/formas-de-pago' || route === '/formulario-pagos' || route === '/reportes') && this.cliente.cliente) {
       this.router.navigate([route, this.cliente.cliente]);
     } else if (route === '/servicios') {
       this.router.navigate([route]);
