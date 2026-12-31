@@ -206,21 +206,32 @@
                 </div>
             </form>
         </div>
+        
         <br>
-        <div class="form-section" *ngIf="infoCliente.infoRed?.estado?.toLowerCase() === 'suspendido'">
-            <label class="form-label">
-                Estado del servicio: <span>{{ infoCliente.infoRed.estado }}</span>
-            </label>
-            <p class="form-description">
-                Tu servicio se encuentra suspendido. Realiza tu pago para reactivar tu servicio y en caso de tener
-                problemas, puedas reportar el problema.
-            </p>
+        <div class="service-alert-card" *ngIf="infoCliente.infoRed?.estado?.toLowerCase() === 'suspendido'">
+  <div class="alert-header">
+    <div class="alert-icon">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
+    <div class="alert-title-group">
+      <!--<span class="alert-subtitle">Estado del servicio</span>-->
+      <span class="alert-description">
+            Tu servicio se encuentra temporalmente inactivo por falta de pago. Regulariza tu saldo para reactivarlo de inmediato y recuperar el acceso a reportes técnicos.
 
-            <button type="button" class="btn-submit" (click)="auth.goNavigate('/formas-de-pago')">
-                <i class="fa-solid fa-money-check-dollar"></i>
-                Ver formas de pago
-            </button>
-        </div>
+      </span>
+    </div>
+  </div>
+
+
+  <div class="alert-actions">
+    <button type="button" class="btn-pay-now" (click)="auth.goNavigate('/formas-de-pago')">
+      <i class="fa-solid fa-credit-card"></i>
+      <span>Ver formas de pago</span>
+      <i class="fa-solid fa-arrow-right btn-arrow"></i>
+    </button>
+  </div>
+</div>
+
 
     </div>
 </div>
